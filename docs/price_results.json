@@ -6,11 +6,11 @@
     "date_str": "2027-02-01 ~ 2027-02-05",
     "min_price_krw": 0,
     "target_price_krw": 300000,
-    "price": 405471,
+    "price": 1621882,
     "airline": "제주항공",
     "stops": "직항",
     "duration": "5시간 20분",
-    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAyLTAxagcIARIDSUNOcgcIARIDQ1hSGh4SCjIwMjctMDItMDVqBwgBEgNDWFJyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
-    "naver_url": "https://flight.naver.com/flights/international/ICN-CXR-20270201/CXR-ICN-20270205?adult=1&fareType=Y"
+    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAyLTAxagcIARIDSUNOcgcIARIDQ1hSGh4SCjIwMjctMDItMDVqBwgBEgNDWFJyBwgBEgNJQ05AAUABQAFAAUgBcAGYAQE&tfu=EgIIAQ",
+    "naver_url": "https://flight.naver.com/flights/international/ICN-CXR-20270201/CXR-ICN-20270205?adult=4&fareType=Y"
   }
 ]
