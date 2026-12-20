@@ -9,5 +9,16 @@
     "target_price_krw": 300000,
     "adults": 1,
     "enabled": true
+  },
+  {
+    "label": "인천 ↔ 나트랑",
+    "origin": "ICN",
+    "destination": "CXR",
+    "outbound_date": "2027-08-12",
+    "return_date": "2027-08-16",
+    "min_price_krw": 0,
+    "target_price_krw": 300000,
+    "adults": 1,
+    "enabled": true
   }
 ]
