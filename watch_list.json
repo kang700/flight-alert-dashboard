@@ -9,16 +9,5 @@
     "target_price_krw": 300000,
     "adults": 1,
     "enabled": true
-  },
-  {
-    "label": "인천 ↔ 방콕",
-    "origin": "ICN",
-    "destination": "BKK",
-    "outbound_date": "2027-02-10",
-    "return_date": "2027-02-15",
-    "min_price_krw": 0,
-    "target_price_krw": 350000,
-    "adults": 1,
-    "enabled": true
   }
 ]
