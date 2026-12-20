@@ -20,11 +20,25 @@
     "date_str": "2027-08-12 ~ 2027-08-16",
     "min_price_krw": 0,
     "target_price_krw": 400000,
-    "price": 563000,
-    "airline": "중국남방항공",
-    "stops": "경유 1회",
-    "duration": "7시간 30분",
+    "price": 512644,
+    "airline": "비엣젯항공",
+    "stops": "직항",
+    "duration": "4시간 50분",
     "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTA4LTEyagcIARIDSUNOcgcIARIDQ1hSGh4SCjIwMjctMDgtMTZqBwgBEgNDWFJyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
     "naver_url": "https://flight.naver.com/flights/international/ICN-CXR-20270812/CXR-ICN-20270816?adult=1&fareType=Y"
+  },
+  {
+    "label": "인천 ↔ 나트랑",
+    "origin": "ICN",
+    "destination": "CXR",
+    "date_str": "2027-09-10 ~ 2027-09-14",
+    "min_price_krw": 0,
+    "target_price_krw": 400000,
+    "price": 551500,
+    "airline": "비엣젯항공",
+    "stops": "경유 1회",
+    "duration": "10시간 45분",
+    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTA5LTEwagcIARIDSUNOcgcIARIDQ1hSGh4SCjIwMjctMDktMTRqBwgBEgNDWFJyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+    "naver_url": "https://flight.naver.com/flights/international/ICN-CXR-20270910/CXR-ICN-20270914?adult=1&fareType=Y"
   }
 ]
