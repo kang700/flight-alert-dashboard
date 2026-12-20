@@ -4,7 +4,7 @@
     "origin": "ICN",
     "destination": "CXR",
     "outbound_date": "2027-02-01",
-    "return_date": "2027-02-05",
+    "return_date": "2027-02-19",
     "min_price_krw": 0,
     "target_price_krw": 300000,
     "adults": 1,
