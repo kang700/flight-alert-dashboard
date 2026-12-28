@@ -6,10 +6,10 @@
     "date_str": "2027-08-12 ~ 2027-08-16",
     "min_price_krw": 0,
     "target_price_krw": 400000,
-    "price": 553053,
-    "airline": "Sun PhuQuoc Airways",
+    "price": 551400,
+    "airline": "비엣젯항공",
     "stops": "경유 1회",
-    "duration": "13시간 45분",
+    "duration": "15시간 40분",
     "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTA4LTEyagcIARIDSUNOcgcIARIDQ1hSGh4SCjIwMjctMDgtMTZqBwgBEgNDWFJyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
     "naver_url": "https://flight.naver.com/flights/international/ICN-CXR-20270812/CXR-ICN-20270816?adult=1&fareType=Y"
   },
@@ -20,7 +20,7 @@
     "date_str": "2027-09-10 ~ 2027-09-14",
     "min_price_krw": 0,
     "target_price_krw": 400000,
-    "price": 541200,
+    "price": 550000,
     "airline": "비엣젯항공",
     "stops": "경유 1회",
     "duration": "10시간 45분",
@@ -31,14 +31,14 @@
     "label": "인천 ↔ 옌타이",
     "origin": "ICN",
     "destination": "YNT",
-    "date_str": "2027-02-20 ~ 2027-02-22",
+    "date_str": "2027-02-06 ~ 2027-02-22",
     "min_price_krw": 0,
     "target_price_krw": 250000,
-    "price": 285100,
+    "price": 241197,
     "airline": "동방항공",
     "stops": "직항",
-    "duration": "1시간 40분",
-    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAyLTIwagcIARIDSUNOcgcIARIDWU5UGh4SCjIwMjctMDItMjJqBwgBEgNZTlRyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
-    "naver_url": "https://flight.naver.com/flights/international/ICN-YNT-20270220/YNT-ICN-20270222?adult=1&fareType=Y"
+    "duration": "1시간 35분",
+    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAyLTA2agcIARIDSUNOcgcIARIDWU5UGh4SCjIwMjctMDItMjJqBwgBEgNZTlRyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+    "naver_url": "https://flight.naver.com/flights/international/ICN-YNT-20270206/YNT-ICN-20270222?adult=1&fareType=Y"
   }
 ]
