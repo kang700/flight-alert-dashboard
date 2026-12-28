@@ -20,5 +20,16 @@
     "target_price_krw": 400000,
     "adults": 1,
     "enabled": true
+  },
+  {
+    "label": "인천 ↔ 옌타이",
+    "origin": "ICN",
+    "destination": "YNT",
+    "outbound_date": "2027-02-20",
+    "return_date": "2027-02-22",
+    "min_price_krw": 0,
+    "target_price_krw": 250000,
+    "adults": 1,
+    "enabled": true
   }
 ]
