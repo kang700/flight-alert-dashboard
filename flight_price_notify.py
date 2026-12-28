@@ -32,17 +32,23 @@ def send_telegram(message: str) -> None:
     if not token or not chat_id:
         print("[건너뜀] TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID 환경변수가 비어 있습니다.")
         return
-    resp = requests.post(
-        f"https://api.telegram.org/bot{token}/sendMessage",
-        json={
-            "chat_id": chat_id,
-            "text": message,
-            "disable_web_page_preview": True,
-        },
-        timeout=15,
-    )
-    resp.raise_for_status()
-    print("[완료] 텔레그램 발송 성공")
+    try:
+        safe_msg = message if len(message) <= 3900 else message[:3880] + "\n...(이하 생략)"
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={
+                "chat_id": chat_id,
+                "text": safe_msg,
+                "disable_web_page_preview": True,
+            },
+            timeout=15,
+        )
+        if not resp.ok:
+            print(f"[경고] 텔레그램 발송 실패 ({resp.status_code}): {resp.text[:200]}")
+            return
+        print("[완료] 텔레그램 발송 성공")
+    except Exception as e:
+        print(f"[경고] 텔레그램 발송 예외(대시보드 배포는 계속 진행): {e}")
 
 
 def load_watch_list() -> List[Dict[str, Any]]:
