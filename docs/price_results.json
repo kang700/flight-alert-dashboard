@@ -26,5 +26,19 @@
     "duration": "10시간 45분",
     "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTA5LTEwagcIARIDSUNOcgcIARIDQ1hSGh4SCjIwMjctMDktMTRqBwgBEgNDWFJyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
     "naver_url": "https://flight.naver.com/flights/international/ICN-CXR-20270910/CXR-ICN-20270914?adult=1&fareType=Y"
+  },
+  {
+    "label": "인천 ↔ 옌타이",
+    "origin": "ICN",
+    "destination": "YNT",
+    "date_str": "2027-02-20 ~ 2027-02-22",
+    "min_price_krw": 0,
+    "target_price_krw": 250000,
+    "price": 285100,
+    "airline": "동방항공",
+    "stops": "직항",
+    "duration": "1시간 40분",
+    "google_url": "https://www.google.com/travel/flights?hl=ko&gl=kr&curr=KRW&tfs=CBwQAhoeEgoyMDI3LTAyLTIwagcIARIDSUNOcgcIARIDWU5UGh4SCjIwMjctMDItMjJqBwgBEgNZTlRyBwgBEgNJQ05AAUgBcAGYAQE&tfu=EgIIAQ",
+    "naver_url": "https://flight.naver.com/flights/international/ICN-YNT-20270220/YNT-ICN-20270222?adult=1&fareType=Y"
   }
 ]
