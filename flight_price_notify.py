@@ -48,6 +48,7 @@ def send_telegram(message: str) -> None:
             return
         print("[완료] 텔레그램 발송 성공")
     except Exception as e:
+        # 텔레그램 발송 오류가 나더라도 대시보드(GitHub Pages) 배포는 중단되지 않도록 처리
         print(f"[경고] 텔레그램 발송 예외(대시보드 배포는 계속 진행): {e}")
 
 
@@ -352,10 +353,36 @@ def build_dashboard_html(
     <div class="panel">
       <h2>➕ 감시 노선 추가 / 수정 (자동 반영)</h2>
       <datalist id="airportCodes">
+        <!-- 한국 -->
         <option value="ICN">인천 (ICN)</option>
         <option value="GMP">김포 (GMP)</option>
         <option value="CJU">제주 (CJU)</option>
         <option value="PUS">김해/부산 (PUS)</option>
+        <!-- 중국 주요 공항 -->
+        <option value="PEK">베이징 서우두 (PEK)</option>
+        <option value="PKX">베이징 다싱 (PKX)</option>
+        <option value="PVG">상하이 푸동 (PVG)</option>
+        <option value="SHA">상하이 홍차오 (SHA)</option>
+        <option value="TAO">칭다오 (TAO)</option>
+        <option value="CAN">광저우 (CAN)</option>
+        <option value="SZX">선전 (SZX)</option>
+        <option value="CTU">청두 (CTU)</option>
+        <option value="XIY">시안 (XIY)</option>
+        <option value="CKG">충칭 (CKG)</option>
+        <option value="HGH">항저우 (HGH)</option>
+        <option value="DLC">다롄 (DLC)</option>
+        <option value="SHE">선양 (SHE)</option>
+        <option value="YNT">옌타이 (YNT)</option>
+        <option value="WEH">웨이하이 (WEH)</option>
+        <option value="XMN">샤멘 (XMN)</option>
+        <option value="CSX">창사 (CSX)</option>
+        <option value="WUH">우한 (WUH)</option>
+        <option value="KMG">쿤밍 (KMG)</option>
+        <option value="SYX">싼야 (SYX)</option>
+        <option value="HAK">하이커우 (HAK)</option>
+        <option value="HRB">하얼빈 (HRB)</option>
+        <option value="MFM">마카오 (MFM)</option>
+        <!-- 동남아 / 중화권 / 일본 / 대양주 -->
         <option value="BKK">방콕 수완나품 (BKK)</option>
         <option value="DMK">방콕 돈므앙 (DMK)</option>
         <option value="HKT">푸켓 (HKT)</option>
@@ -384,7 +411,7 @@ def build_dashboard_html(
           </div>
           <div>
             <label>도착 공항</label>
-            <input id="fDest" type="text" list="airportCodes" placeholder="예: CXR, BKK" maxlength="3" required>
+            <input id="fDest" type="text" list="airportCodes" placeholder="예: PVG, TAO, CXR" maxlength="3" required>
           </div>
           <div>
             <label>노선 이름 (선택)</label>
@@ -455,6 +482,7 @@ def build_dashboard_html(
     const GITHUB_BRANCH = "{GITHUB_BRANCH}";
     let watchList = {watch_json};
     let results = {results_json};
+    let isSaving = false;
 
     const resultGrid = document.getElementById('resultGrid');
     const watchTableBody = document.getElementById('watchTableBody');
@@ -473,6 +501,11 @@ def build_dashboard_html(
 
     const CITY_NAMES = {{
       ICN: '인천', GMP: '김포', CJU: '제주', PUS: '부산',
+      PEK: '베이징(서우두)', PKX: '베이징(다싱)', PVG: '상하이(푸동)', SHA: '상하이(홍차오)',
+      TAO: '칭다오', CAN: '광저우', SZX: '선전', CTU: '청두', XIY: '시안', CKG: '충칭',
+      HGH: '항저우', DLC: '다롄', SHE: '선양', YNT: '옌타이', WEH: '웨이하이',
+      XMN: '샤멘', CSX: '창사', WUH: '우한', KMG: '쿤밍', SYX: '싼야', HAK: '하이커우',
+      HRB: '하얼빈', MFM: '마카오',
       BKK: '방콕', DMK: '방콕(돈므앙)', HKT: '푸켓', CNX: '치앙마이',
       KIX: '오사카', NRT: '도쿄(나리타)', HND: '도쿄(하네다)', FUK: '후쿠오카',
       CTS: '삿포로', OKA: '오키나와', DAD: '다낭', CXR: '나트랑',
@@ -499,7 +532,7 @@ def build_dashboard_html(
       toast.className = type === 'err' ? 'toast err' : (type === 'info' ? 'toast info' : 'toast');
       toast.style.display = 'block';
       clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => toast.style.display = 'none', 5000);
+      showToast._t = setTimeout(() => toast.style.display = 'none', 5500);
     }}
 
     function fmtKrw(n) {{
@@ -570,7 +603,7 @@ def build_dashboard_html(
         return `
           <tr>
             <td>
-              <button type="button" class="badge ${{enabled ? 'badge-hit' : 'badge-off'}}" style="border:none;cursor:pointer;" onclick="toggleEnabled(${{idx}})">
+              <button type="button" class="badge ${{enabled ? 'badge-hit' : 'badge-off'}}" style="border:none;cursor:pointer;" onclick="toggleEnabled(${{idx}})" ${{isSaving ? 'disabled' : ''}}>
                 ${{enabled ? 'ON' : 'OFF'}}
               </button>
             </td>
@@ -579,26 +612,47 @@ def build_dashboard_html(
             <td>${{fmtRange(item.min_price_krw, item.target_price_krw)}}</td>
             <td>${{item.adults || 1}}명</td>
             <td style="white-space:nowrap;">
-              <button type="button" class="btn-soft" style="padding:5px 9px;font-size:12px;" onclick="startEdit(${{idx}})">수정</button>
-              <button type="button" class="btn-danger" style="padding:5px 9px;font-size:12px;" onclick="deleteItem(${{idx}})">삭제</button>
+              <button type="button" class="btn-soft" style="padding:5px 9px;font-size:12px;" onclick="startEdit(${{idx}})" ${{isSaving ? 'disabled' : ''}}>수정</button>
+              <button type="button" class="btn-danger" style="padding:5px 9px;font-size:12px;" onclick="deleteItem(${{idx}})" ${{isSaving ? 'disabled' : ''}}>삭제</button>
             </td>
           </tr>`;
       }}).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:18px;">등록된 노선이 없습니다.</td></tr>';
     }}
 
-    async function autoSaveToGitHub(actionLabel) {{
+    async function syncLatestWatchList() {{
+      try {{
+        const rawUrl = `https://raw.githubusercontent.com/${{GITHUB_OWNER}}/${{GITHUB_REPO}}/${{GITHUB_BRANCH}}/watch_list.json?t=${{Date.now()}}`;
+        const res = await fetch(rawUrl, {{ cache: 'no-store' }});
+        if (res.ok) {{
+          const latest = await res.json();
+          if (Array.isArray(latest)) {{
+            watchList = latest;
+            renderTable();
+          }}
+        }}
+      }} catch (_) {{}}
+    }}
+
+    async function autoSaveToGitHub(actionLabel, retryCount = 0) {{
       const token = getToken();
       if (!token) {{
         connBox.style.display = 'block';
         showToast('상단 "자동 저장 연결"에 토큰을 한 번 입력하면 이후 자동으로 저장·재조회됩니다.', 'info');
         return false;
       }}
+      if (isSaving && retryCount === 0) {{
+        showToast('이전 변경을 저장 중입니다. 잠시 후 다시 눌러 주세요.', 'info');
+        return false;
+      }}
       const apiUrl = `https://api.github.com/repos/${{GITHUB_OWNER}}/${{GITHUB_REPO}}/contents/watch_list.json`;
+      isSaving = true;
+      submitBtn.disabled = true;
+      renderTable();
       try {{
-        submitBtn.disabled = true;
         showToast(`${{actionLabel}} 중... GitHub에 자동 저장하고 있습니다.`, 'info');
         let sha = undefined;
         const getRes = await fetch(apiUrl + `?ref=${{GITHUB_BRANCH}}&t=${{Date.now()}}`, {{
+          cache: 'no-store',
           headers: {{ Authorization: `Bearer ${{token}}`, Accept: 'application/vnd.github+json' }}
         }});
         if (getRes.ok) {{
@@ -621,6 +675,9 @@ def build_dashboard_html(
             ...(sha ? {{ sha }} : {{}}),
           }}),
         }});
+        if (putRes.status === 409 && retryCount < 2) {{
+          return await autoSaveToGitHub(actionLabel, retryCount + 1);
+        }}
         if (!putRes.ok) {{
           const errText = await putRes.text();
           throw new Error(`HTTP ${{putRes.status}}: ${{errText.slice(0, 120)}}`);
@@ -629,19 +686,24 @@ def build_dashboard_html(
         return true;
       }} catch (err) {{
         showToast('자동 저장 실패: ' + err.message, 'err');
+        await syncLatestWatchList();
         return false;
       }} finally {{
+        isSaving = false;
         submitBtn.disabled = false;
+        renderTable();
       }}
     }}
 
     window.toggleEnabled = async function(idx) {{
+      if (isSaving) return;
       watchList[idx].enabled = !(watchList[idx].enabled !== false);
       renderTable();
       await autoSaveToGitHub('노선 ON/OFF 변경');
     }};
 
     window.startEdit = function(idx) {{
+      if (isSaving) return;
       const it = watchList[idx];
       editIndexEl.value = String(idx);
       document.getElementById('fLabel').value = it.label || '';
@@ -659,6 +721,9 @@ def build_dashboard_html(
     }};
 
     window.deleteItem = async function(idx) {{
+      if (isSaving) return;
+      const it = watchList[idx];
+      if (!confirm(`"${{it.label}}" (${{it.outbound_date}}) 노선을 삭제할까요?`)) return;
       watchList.splice(idx, 1);
       renderTable();
       await autoSaveToGitHub('노선 삭제');
@@ -677,6 +742,7 @@ def build_dashboard_html(
 
     form.addEventListener('submit', async e => {{
       e.preventDefault();
+      if (isSaving) return;
       const dep = fOutDate.value;
       const ret = fRetDate.value || '';
       if (ret && ret < dep) {{
@@ -747,6 +813,7 @@ def build_dashboard_html(
     updateConnUI();
     renderResults();
     renderTable();
+    syncLatestWatchList();
   </script>
 </body>
 </html>"""
