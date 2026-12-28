@@ -25,7 +25,7 @@
     "label": "인천 ↔ 옌타이",
     "origin": "ICN",
     "destination": "YNT",
-    "outbound_date": "2027-02-20",
+    "outbound_date": "2027-02-06",
     "return_date": "2027-02-22",
     "min_price_krw": 0,
     "target_price_krw": 250000,
